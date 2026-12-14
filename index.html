@@ -851,6 +851,7 @@
 
     let currentDate = new Date();
     let currentImageBase64 = null;     // für API-Analyse
+    let currentImageMimeType = 'image/jpeg';
     let currentThumbDataUrl = null;    // komprimiert für localStorage
 
     const $ = (id) => document.getElementById(id);
@@ -1021,14 +1022,25 @@
     }
 
     // --- Bildverarbeitung & Komprimierung ---
-    function resizeImage(file, maxDim, quality) {
+    function readFileAsDataURL(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
+        reader.onerror = () => reject(new Error('Datei konnte nicht gelesen werden'));
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resizeImage(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Format vom Browser nicht darstellbar'));
+        };
+        img.onload = () => {
+          try {
             let { width, height } = img;
             if (width > maxDim || height > maxDim) {
               if (width > height) {
@@ -1044,11 +1056,15 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = reader.result;
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            URL.revokeObjectURL(objectUrl);
+            resolve(dataUrl);
+          } catch (e) {
+            URL.revokeObjectURL(objectUrl);
+            reject(e);
+          }
         };
-        reader.readAsDataURL(file);
+        img.src = objectUrl;
       });
     }
 
@@ -1059,13 +1075,30 @@
         const apiDataUrl = await resizeImage(file, 1024, 0.82);
         const thumbDataUrl = await resizeImage(file, 160, 0.65);
         currentImageBase64 = apiDataUrl.split(',')[1];
+        currentImageMimeType = 'image/jpeg';
         currentThumbDataUrl = thumbDataUrl;
 
         $('previewImg').src = apiDataUrl;
+        $('previewImg').style.display = 'block';
         $('previewBox').classList.add('active');
         $('resultBox').classList.remove('active');
       } catch (err) {
-        showError('Das Bild konnte nicht geladen werden.');
+        // Fallback für HEIC/HEIF oder sehr große Galerie-Bilder, die Chrome nicht verkleinern kann
+        try {
+          const rawDataUrl = await readFileAsDataURL(file);
+          const parts = rawDataUrl.split(',');
+          currentImageBase64 = parts[1];
+          const detectedMime = file.type || (parts[0].match(/data:(.*?);/) || [])[1] || 'image/jpeg';
+          currentImageMimeType = detectedMime;
+          currentThumbDataUrl = null;
+
+          $('previewImg').src = rawDataUrl;
+          $('previewBox').classList.add('active');
+          $('resultBox').classList.remove('active');
+          showToast('Bild geladen (Originalformat wird analysiert)');
+        } catch (fallbackErr) {
+          showError('Das Bild konnte nicht geladen werden. Bitte wähle ein JPG- oder PNG-Foto.');
+        }
       }
     }
 
@@ -1117,7 +1150,7 @@ Verwende ganze Zahlen für kcal, protein, carbs und fat. Falls kein Essen zu seh
             contents: [{
               parts: [
                 { text: prompt },
-                { inline_data: { mime_type: 'image/jpeg', data: currentImageBase64 } }
+                { inline_data: { mime_type: currentImageMimeType || 'image/jpeg', data: currentImageBase64 } }
               ]
             }],
             generationConfig: {
