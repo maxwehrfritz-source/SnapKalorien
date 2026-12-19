@@ -1,0 +1,65 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Bundle Web-App into Android Assets
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html manifest.json sw.js icon-192.png icon-512.png android/app/src/main/assets/www/
+
+      - name: Decode Persistent Signing Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/snapkalorien-release.p12"
+            ALIAS=$(keytool -list -keystore "$RUNNER_TEMP/snapkalorien-release.p12" -storetype PKCS12 -storepass "$ANDROID_KEYSTORE_PASSWORD" | awk -F, '/PrivateKeyEntry/{print $1; exit}')
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/snapkalorien-release.p12" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Signed Release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: Clean Up Keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/snapkalorien-release.p12"
+
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk dist/SnapKalorien.apk
+          ls -lh dist/SnapKalorien.apk
+
+      - name: Upload SnapKalorien.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnapKalorien-APK
+          path: dist/SnapKalorien.apk
+          retention-days: 90

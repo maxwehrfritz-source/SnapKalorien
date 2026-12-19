@@ -396,6 +396,9 @@
     input[type="text"],
     input[type="number"],
     input[type="password"],
+    input[type="search"],
+    input[type="date"],
+    input[type="time"],
     select {
       width: 100%;
       padding: 11px 12px;
@@ -471,6 +474,11 @@
       border-radius: 14px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .meal-item:hover {
+      border-color: #d1d5db;
     }
 
     .meal-thumb {
@@ -488,6 +496,7 @@
     .meal-info {
       flex: 1;
       min-width: 0;
+      cursor: pointer;
     }
 
     .meal-title {
@@ -509,7 +518,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .meal-kcal {
@@ -518,17 +528,670 @@
       color: var(--primary-dark);
     }
 
-    .delete-btn {
-      border: none;
-      background: transparent;
-      color: #9ca3af;
-      cursor: pointer;
-      padding: 4px;
-      font-size: 0.85rem;
+    .meal-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .delete-btn:hover {
+    .mini-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #6b7280;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.92rem;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .mini-icon-btn:hover {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .mini-icon-btn.fav-active {
+      color: #f59e0b;
+    }
+
+    .mini-icon-btn.danger:hover {
       color: var(--danger);
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    /* View Tabs (Tag / Woche / Monat) */
+    .view-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #e5ece8;
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .view-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view-panel.hidden {
+      display: none;
+    }
+
+    .date-center {
+      text-align: center;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .date-center:hover {
+      background: var(--surface-soft);
+    }
+
+    .today-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* Quick-Add Section */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .sub-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #a7f3d0;
+    }
+
+    .quick-search-wrap {
+      margin-bottom: 10px;
+    }
+
+    .quick-search-wrap input {
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .quick-item:hover {
+      border-color: #cbd5e1;
+      background: #fff;
+    }
+
+    .quick-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #e5e7eb;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .quick-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .quick-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-badge {
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .quick-badge.muted {
+      background: #eef2f0;
+      color: var(--text-muted);
+    }
+
+    .quick-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .quick-plus-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+      transition: transform 0.1s;
+    }
+
+    .quick-plus-btn:active {
+      transform: scale(0.93);
+    }
+
+    .show-more-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .show-more-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* Portion Scale Chips in Edit Modal */
+    .scale-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .scale-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .scale-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .fav-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .fav-toggle-btn.active {
+      background: var(--warn-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    /* Overview KPIs & Charts */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kpi-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 3px;
+    }
+
+    .kpi-value.good {
+      color: var(--primary-dark);
+    }
+
+    .kpi-value.bad {
+      color: var(--danger);
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Weekly Bar Chart */
+    .chart-wrap {
+      position: relative;
+      padding-top: 24px;
+    }
+
+    .chart-goal-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed #9ca3af;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .chart-goal-tag {
+      position: absolute;
+      right: 0;
+      top: -18px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .week-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 178px;
+      position: relative;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 0 2px;
+      transition: background 0.15s;
+    }
+
+    .bar-col:hover {
+      background: var(--surface-soft);
+    }
+
+    .bar-val {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      height: 18px;
+      line-height: 18px;
+    }
+
+    .bar-area {
+      width: 100%;
+      height: 130px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-pill {
+      width: 72%;
+      max-width: 30px;
+      min-height: 4px;
+      border-radius: 8px 8px 4px 4px;
+      background: #e5e7eb;
+      transition: height 0.3s ease;
+    }
+
+    .bar-pill.ok {
+      background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    }
+
+    .bar-pill.over {
+      background: linear-gradient(180deg, #f87171, var(--danger));
+    }
+
+    .bar-day {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+      height: 24px;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    .bar-col.is-today .bar-day {
+      color: var(--primary-dark);
+    }
+
+    .bar-col.is-today .bar-day::after {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin: 2px auto 0;
+    }
+
+    /* Overview Day List */
+    .overview-day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .overview-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .overview-day-row:hover {
+      background: #fff;
+      border-color: #cbd5e1;
+    }
+
+    .overview-day-left {
+      min-width: 0;
+    }
+
+    .overview-day-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .overview-day-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .overview-day-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .status-pill.ok {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .status-pill.over {
+      background: var(--danger-soft);
+      color: #b91c1c;
+    }
+
+    .status-pill.empty {
+      background: #eef2f0;
+      color: var(--text-muted);
+    }
+
+    /* Month Calendar Grid */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 2px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .cal-cell:active {
+      transform: scale(0.95);
+    }
+
+    .cal-cell.blank {
+      border: none;
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.status-ok {
+      background: var(--primary-soft);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .cal-cell.status-warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .cal-cell.status-over {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .cal-cell.is-today {
+      box-shadow: inset 0 0 0 2px var(--primary-dark);
+    }
+
+    .cal-day-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .cal-day-kcal {
+      font-size: 0.62rem;
+      font-weight: 700;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .legend-dot.ok { background: var(--primary-soft); border-color: #a7f3d0; }
+    .legend-dot.warn { background: var(--warn-soft); border-color: #fde68a; }
+    .legend-dot.over { background: var(--danger-soft); border-color: #fecaca; }
+    .legend-dot.empty { background: var(--surface-soft); border-color: var(--border); }
+
+    .month-week-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .month-week-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .month-week-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .month-week-val {
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.78rem;
     }
 
     /* Spinner */
@@ -617,12 +1280,33 @@
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
       z-index: 100;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-undo {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #6ee7b7;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast-undo:hover {
+      background: rgba(255, 255, 255, 0.28);
     }
 
     @media (max-width: 400px) {
@@ -668,15 +1352,25 @@
       <button class="alert-btn" id="bannerOpenSettingsBtn">Eintragen</button>
     </div>
 
-    <!-- Datumsauswahl -->
-    <section class="card date-bar">
-      <button class="icon-btn" id="prevDayBtn" aria-label="Vorheriger Tag">‹</button>
-      <div>
-        <div class="date-label" id="dateTitle">Heute</div>
-        <div class="date-sub" id="dateSubtitle"></div>
-      </div>
-      <button class="icon-btn" id="nextDayBtn" aria-label="Nächster Tag">›</button>
-    </section>
+    <!-- Ansichtsauswahl -->
+    <nav class="view-tabs" role="tablist" aria-label="Ansicht wählen">
+      <button class="view-tab active" id="tabDay" data-view="day" role="tab" aria-selected="true">Tag</button>
+      <button class="view-tab" id="tabWeek" data-view="week" role="tab" aria-selected="false">Woche</button>
+      <button class="view-tab" id="tabMonth" data-view="month" role="tab" aria-selected="false">Monat</button>
+    </nav>
+
+    <!-- ==================== TAGESANSICHT ==================== -->
+    <div class="view-panel" id="dayView">
+      <!-- Datumsauswahl -->
+      <section class="card date-bar">
+        <button class="icon-btn" id="prevDayBtn" aria-label="Vorheriger Tag">‹</button>
+        <div class="date-center" id="dateCenterBtn" title="Zurück zu Heute">
+          <div class="date-label" id="dateTitle">Heute</div>
+          <div class="date-sub" id="dateSubtitle"></div>
+          <span class="today-pill" id="jumpTodayPill" style="display:none;">Zu Heute</span>
+        </div>
+        <button class="icon-btn" id="nextDayBtn" aria-label="Nächster Tag">›</button>
+      </section>
 
     <!-- Tagesübersicht -->
     <section class="card">
@@ -803,6 +1497,27 @@
       </div>
     </section>
 
+    <!-- Schnell-Tracken (Beliebte, Vergangene & Favoriten) -->
+    <section class="card" id="quickAddCard">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>Schnell-Tracken</span>
+        <span style="font-size:0.76rem; font-weight:600; color:var(--text-muted);">Ohne Foto · 1 Klick</span>
+      </div>
+
+      <div class="sub-tabs" role="tablist" aria-label="Schnellauswahl filtern">
+        <button class="sub-tab active" data-quick-tab="popular" role="tab" aria-selected="true">Beliebt</button>
+        <button class="sub-tab" data-quick-tab="recent" role="tab" aria-selected="false">Zuletzt</button>
+        <button class="sub-tab" data-quick-tab="favorites" id="favTabBtn" role="tab" aria-selected="false">★ Favoriten</button>
+      </div>
+
+      <div class="quick-search-wrap" id="quickSearchWrap" style="display:none;">
+        <input type="search" id="quickSearchInput" placeholder="Vergangene Mahlzeit suchen..." autocomplete="off" />
+      </div>
+
+      <div class="quick-list" id="quickList"></div>
+      <button class="show-more-btn" id="quickShowMoreBtn" style="display:none;"></button>
+    </section>
+
     <!-- Tagebuch -->
     <section class="card">
       <div class="section-title">
@@ -811,7 +1526,174 @@
       </div>
       <div class="diary-list" id="diaryList"></div>
     </section>
+    </div>
+
+    <!-- ==================== WOCHENÜBERSICHT ==================== -->
+    <div class="view-panel hidden" id="weekView">
+      <section class="card date-bar">
+        <button class="icon-btn" id="prevWeekBtn" aria-label="Vorherige Woche">‹</button>
+        <div class="date-center" id="weekCenterBtn" title="Zur aktuellen Woche">
+          <div class="date-label" id="weekTitle">Diese Woche</div>
+          <div class="date-sub" id="weekSubtitle"></div>
+          <span class="today-pill" id="jumpThisWeekPill" style="display:none;">Aktuelle Woche</span>
+        </div>
+        <button class="icon-btn" id="nextWeekBtn" aria-label="Nächste Woche">›</button>
+      </section>
+
+      <section class="card">
+        <div class="kpi-grid" id="weekKpiGrid"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">
+          <span>Kalorienverlauf</span>
+          <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">Tag antippen zum Öffnen</span>
+        </h2>
+        <div class="chart-wrap">
+          <div class="chart-goal-line" id="weekGoalLine">
+            <span class="chart-goal-tag" id="weekGoalTag"></span>
+          </div>
+          <div class="week-bars" id="weekBars"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Ø Makros pro getracktem Tag</h2>
+        <div class="stats-col" id="weekMacroStats"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Tage dieser Woche</h2>
+        <div class="overview-day-list" id="weekDayList"></div>
+      </section>
+    </div>
+
+    <!-- ==================== MONATSÜBERSICHT ==================== -->
+    <div class="view-panel hidden" id="monthView">
+      <section class="card date-bar">
+        <button class="icon-btn" id="prevMonthBtn" aria-label="Vorheriger Monat">‹</button>
+        <div class="date-center" id="monthCenterBtn" title="Zum aktuellen Monat">
+          <div class="date-label" id="monthTitle">Monat</div>
+          <div class="date-sub" id="monthSubtitle"></div>
+          <span class="today-pill" id="jumpThisMonthPill" style="display:none;">Aktueller Monat</span>
+        </div>
+        <button class="icon-btn" id="nextMonthBtn" aria-label="Nächster Monat">›</button>
+      </section>
+
+      <section class="card">
+        <div class="kpi-grid" id="monthKpiGrid"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">
+          <span>Kalenderübersicht</span>
+          <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">Tag antippen</span>
+        </h2>
+        <div class="cal-weekdays">
+          <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+        </div>
+        <div class="cal-grid" id="monthCalGrid"></div>
+        <div class="cal-legend">
+          <span class="cal-legend-item"><span class="legend-dot ok"></span> Im Ziel</span>
+          <span class="cal-legend-item"><span class="legend-dot warn"></span> +1–15%</span>
+          <span class="cal-legend-item"><span class="legend-dot over"></span> &gt;15% drüber</span>
+          <span class="cal-legend-item"><span class="legend-dot empty"></span> Leer</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Wochenvergleich (Ø kcal/Tag)</h2>
+        <div class="month-week-bars" id="monthWeekBars"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Ø Makros im Monat</h2>
+        <div class="stats-col" id="monthMacroStats"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Top-Mahlzeiten im Monat</h2>
+        <div class="quick-list" id="monthTopMeals"></div>
+      </section>
+    </div>
   </main>
+
+  <!-- Mahlzeit Bearbeiten / Anpassen Modal -->
+  <div class="modal-backdrop" id="editMealModal" role="dialog" aria-modal="true" aria-labelledby="editMealTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="editMealTitle">Mahlzeit bearbeiten</h2>
+        <button class="icon-btn" id="closeEditMealBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="editMealName">Gericht</label>
+        <input type="text" id="editMealName" placeholder="z. B. Haferflocken mit Beeren" />
+      </div>
+
+      <div class="field-group">
+        <label>Portion skalieren</label>
+        <div class="scale-row" id="editScaleRow">
+          <button type="button" class="scale-chip" data-factor="0.5">0.5×</button>
+          <button type="button" class="scale-chip" data-factor="0.75">0.75×</button>
+          <button type="button" class="scale-chip active" data-factor="1">1×</button>
+          <button type="button" class="scale-chip" data-factor="1.25">1.25×</button>
+          <button type="button" class="scale-chip" data-factor="1.5">1.5×</button>
+          <button type="button" class="scale-chip" data-factor="2">2×</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="editMealKcal">Kalorien (kcal)</label>
+          <input type="number" id="editMealKcal" min="0" inputmode="numeric" />
+        </div>
+        <div class="field-group">
+          <label for="editMealCategory">Kategorie</label>
+          <select id="editMealCategory">
+            <option value="Frühstück">Frühstück</option>
+            <option value="Mittagessen">Mittagessen</option>
+            <option value="Abendessen">Abendessen</option>
+            <option value="Snack">Snack</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field-group">
+          <label for="editMealProtein">Protein (g)</label>
+          <input type="number" id="editMealProtein" min="0" inputmode="numeric" />
+        </div>
+        <div class="field-group">
+          <label for="editMealCarbs">Carbs (g)</label>
+          <input type="number" id="editMealCarbs" min="0" inputmode="numeric" />
+        </div>
+        <div class="field-group">
+          <label for="editMealFat">Fett (g)</label>
+          <input type="number" id="editMealFat" min="0" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="editMealDate">Datum</label>
+          <input type="date" id="editMealDate" />
+        </div>
+        <div class="field-group">
+          <label for="editMealTime">Uhrzeit</label>
+          <input type="time" id="editMealTime" />
+        </div>
+      </div>
+
+      <button type="button" class="fav-toggle-btn" id="editFavToggleBtn">
+        <span id="editFavStar">☆</span>
+        <span id="editFavLabel">Als Favorit merken</span>
+      </button>
+
+      <button class="btn btn-primary btn-full" id="saveEditMealBtn">Änderungen speichern</button>
+      <button class="btn btn-danger-soft btn-full" id="deleteEditMealBtn" style="display:none;">Eintrag löschen</button>
+    </div>
+  </div>
 
   <!-- Einstellungs-Modal -->
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -846,13 +1728,31 @@
     const STORAGE_KEYS = {
       API_KEY: 'snapkalorien_api_key',
       GOAL: 'snapkalorien_daily_goal',
-      MEALS: 'snapkalorien_meals_v1'
+      MEALS: 'snapkalorien_meals_v1',
+      FAVORITES: 'snapkalorien_favorites_v1'
     };
 
+    let activeView = 'day'; // 'day' | 'week' | 'month'
     let currentDate = new Date();
+    let weekAnchorDate = new Date();
+    let monthAnchorDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+
+    let quickTab = 'popular'; // 'popular' | 'recent' | 'favorites'
+    let quickSearch = '';
+    let quickExpanded = false;
+
     let currentImageBase64 = null;     // für API-Analyse
     let currentImageMimeType = 'image/jpeg';
     let currentThumbDataUrl = null;    // komprimiert für localStorage
+
+    let editModalState = {
+      mode: 'edit', // 'edit' | 'quickAdd'
+      mealId: null,
+      originalDateKey: null,
+      thumb: null,
+      baseMacros: { kcal: 0, protein: 0, carbs: 0, fat: 0 },
+      isFav: false
+    };
 
     const $ = (id) => document.getElementById(id);
 
@@ -861,6 +1761,46 @@
       const m = String(date.getMonth() + 1).padStart(2, '0');
       const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = String(key).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function nowTimeString() {
+      return new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function normalizeMealKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function getMondayOfWeek(date) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const day = (d.getDay() + 6) % 7; // Mo=0 .. So=6
+      d.setDate(d.getDate() - day);
+      return d;
+    }
+
+    function getISOWeekNumber(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function formatRelativeDate(dateKey) {
+      if (!dateKey) return '';
+      const today = new Date();
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const target = parseDateKey(dateKey);
+      const diffDays = Math.round((todayStart - target) / 86400000);
+      if (diffDays === 0) return 'Heute';
+      if (diffDays === 1) return 'Gestern';
+      if (diffDays > 1 && diffDays <= 6) return `vor ${diffDays} Tagen`;
+      return target.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
     }
 
     function getMealsMap() {
@@ -879,6 +1819,55 @@
       }
     }
 
+    function getFavoritesMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveFavoritesMap(map) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(map));
+      } catch (e) {
+        showToast('Favorit konnte nicht gespeichert werden.');
+      }
+    }
+
+    function isFavoriteMeal(name) {
+      const key = normalizeMealKey(name);
+      return Boolean(key && getFavoritesMap()[key]);
+    }
+
+    function setFavoriteStatus(mealObj, shouldBeFav) {
+      const key = normalizeMealKey(mealObj.name);
+      if (!key) return;
+      const favs = getFavoritesMap();
+      if (shouldBeFav) {
+        favs[key] = {
+          name: mealObj.name.trim(),
+          kcal: Math.max(0, Math.round(Number(mealObj.kcal) || 0)),
+          protein: Math.max(0, Math.round(Number(mealObj.protein) || 0)),
+          carbs: Math.max(0, Math.round(Number(mealObj.carbs) || 0)),
+          fat: Math.max(0, Math.round(Number(mealObj.fat) || 0)),
+          category: mealObj.category || guessDefaultCategory(),
+          thumb: mealObj.thumb || null,
+          savedAt: Date.now()
+        };
+      } else {
+        delete favs[key];
+      }
+      saveFavoritesMap(favs);
+    }
+
+    function toggleFavoriteMeal(mealObj) {
+      const next = !isFavoriteMeal(mealObj.name);
+      setFavoriteStatus(mealObj, next);
+      renderActiveView();
+      showToast(next ? 'Als Favorit gespeichert ★' : 'Aus Favoriten entfernt');
+    }
+
     function getDailyGoal() {
       return Number(localStorage.getItem(STORAGE_KEYS.GOAL)) || 2000;
     }
@@ -887,12 +1876,35 @@
       return (localStorage.getItem(STORAGE_KEYS.API_KEY) || '').trim();
     }
 
-    function showToast(msg) {
+    function hideToast() {
       const t = $('toast');
-      t.textContent = msg;
+      clearTimeout(t._timer);
+      t.classList.remove('show');
+    }
+
+    function showToast(msg, undoCallback) {
+      const t = $('toast');
+      t.innerHTML = '';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      t.appendChild(span);
+
+      if (typeof undoCallback === 'function') {
+        const btn = document.createElement('button');
+        btn.className = 'toast-undo';
+        btn.type = 'button';
+        btn.textContent = 'Rückgängig';
+        btn.addEventListener('click', () => {
+          clearTimeout(t._timer);
+          t.classList.remove('show');
+          undoCallback();
+        });
+        t.appendChild(btn);
+      }
+
       t.classList.add('show');
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+      t._timer = setTimeout(() => t.classList.remove('show'), undoCallback ? 4500 : 2600);
     }
 
     function showError(msg) {
@@ -912,7 +1924,54 @@
       return 'Snack';
     }
 
-    // --- UI Rendering ---
+    function getDayTotals(meals) {
+      return (meals || []).reduce((acc, m) => {
+        acc.kcal += Number(m.kcal) || 0;
+        acc.protein += Number(m.protein) || 0;
+        acc.carbs += Number(m.carbs) || 0;
+        acc.fat += Number(m.fat) || 0;
+        return acc;
+      }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // --- Ansichtssteuerung ---
+    function setActiveView(view) {
+      activeView = view;
+      document.querySelectorAll('.view-tab').forEach((btn) => {
+        const isAct = btn.dataset.view === view;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', String(isAct));
+      });
+      $('dayView').classList.toggle('hidden', view !== 'day');
+      $('weekView').classList.toggle('hidden', view !== 'week');
+      $('monthView').classList.toggle('hidden', view !== 'month');
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      if (activeView === 'day') {
+        renderDay();
+        renderQuickAdd();
+      } else if (activeView === 'week') {
+        renderWeek();
+      } else if (activeView === 'month') {
+        renderMonth();
+      }
+    }
+
+    function openSpecificDay(dateKey) {
+      currentDate = parseDateKey(dateKey);
+      setActiveView('day');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- UI Rendering: Tag ---
     function updateKeyBanner() {
       $('apiKeyBanner').style.display = getApiKey() ? 'none' : 'flex';
     }
@@ -932,17 +1991,11 @@
       $('dateSubtitle').textContent = currentDate.toLocaleDateString('de-DE', {
         day: '2-digit', month: 'long', year: 'numeric'
       });
+      $('jumpTodayPill').style.display = key === todayKey ? 'none' : 'inline-block';
 
       const meals = getMealsMap()[key] || [];
       const goal = getDailyGoal();
-
-      const totals = meals.reduce((acc, m) => {
-        acc.kcal += Number(m.kcal) || 0;
-        acc.protein += Number(m.protein) || 0;
-        acc.carbs += Number(m.carbs) || 0;
-        acc.fat += Number(m.fat) || 0;
-        return acc;
-      }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+      const totals = getDayTotals(meals);
 
       const remaining = goal - totals.kcal;
       const pct = Math.min(1, totals.kcal / goal);
@@ -973,9 +2026,11 @@
       list.innerHTML = '';
 
       if (meals.length === 0) {
-        list.innerHTML = '<div class="diary-empty">Noch keine Einträge für diesen Tag. Mach ein Foto deiner Mahlzeit, um zu starten!</div>';
+        list.innerHTML = '<div class="diary-empty">Noch keine Einträge für diesen Tag. Mach ein Foto oder nutze Schnell-Tracken!</div>';
         return;
       }
+
+      const favs = getFavoritesMap();
 
       meals.slice().reverse().forEach((meal) => {
         const item = document.createElement('div');
@@ -985,40 +2040,759 @@
           ? `<img class="meal-thumb" src="${meal.thumb}" alt="" />`
           : `<div class="meal-thumb">🍽️</div>`;
 
+        const isFav = Boolean(favs[normalizeMealKey(meal.name)]);
+
         item.innerHTML = `
           ${thumbHtml}
-          <div class="meal-info">
+          <div class="meal-info" title="Tippen zum Bearbeiten">
             <div class="meal-title">${escapeHtml(meal.name)}</div>
             <div class="meal-meta">${escapeHtml(meal.category)} · ${meal.time || ''}</div>
             <div class="meal-meta">P ${meal.protein}g · KH ${meal.carbs}g · F ${meal.fat}g</div>
           </div>
           <div class="meal-right">
             <div class="meal-kcal">${meal.kcal} kcal</div>
-            <button class="delete-btn" data-id="${meal.id}" title="Löschen">Löschen</button>
+            <div class="meal-actions">
+              <button class="mini-icon-btn fav-btn ${isFav ? 'fav-active' : ''}" title="${isFav ? 'Favorit entfernen' : 'Als Favorit merken'}" aria-label="Favorit umschalten">${isFav ? '★' : '☆'}</button>
+              <button class="mini-icon-btn edit-btn" title="Bearbeiten" aria-label="Mahlzeit bearbeiten">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button class="mini-icon-btn danger delete-btn" title="Löschen" aria-label="Mahlzeit löschen">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+              </button>
+            </div>
           </div>
         `;
+
+        item.querySelector('.meal-info').addEventListener('click', () => openEditMealModal(key, meal.id));
+        item.querySelector('.edit-btn').addEventListener('click', () => openEditMealModal(key, meal.id));
+        item.querySelector('.fav-btn').addEventListener('click', () => toggleFavoriteMeal(meal));
+        item.querySelector('.delete-btn').addEventListener('click', () => deleteMeal(key, meal.id));
+
         list.appendChild(item);
       });
+    }
 
-      list.querySelectorAll('.delete-btn').forEach((btn) => {
-        btn.addEventListener('click', () => deleteMeal(btn.dataset.id));
+    function deleteMeal(dateKey, id) {
+      const map = getMealsMap();
+      if (!map[dateKey]) return;
+      const idx = map[dateKey].findIndex((m) => m.id === id);
+      if (idx === -1) return;
+      const [removed] = map[dateKey].splice(idx, 1);
+      if (map[dateKey].length === 0) delete map[dateKey];
+      saveMealsMap(map);
+      renderActiveView();
+      showToast(`"${removed.name}" gelöscht`, () => {
+        const cur = getMealsMap();
+        if (!cur[dateKey]) cur[dateKey] = [];
+        cur[dateKey].splice(Math.min(idx, cur[dateKey].length), 0, removed);
+        saveMealsMap(cur);
+        renderActiveView();
+        showToast('Eintrag wiederhergestellt');
       });
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
+    // --- Schnell-Tracken (Beliebte, Vergangene & Favoriten) ---
+    function getMealLibrary() {
+      const map = getMealsMap();
+      const favs = getFavoritesMap();
+      const agg = {};
+
+      const sortedDates = Object.keys(map).sort();
+      sortedDates.forEach((dateKey) => {
+        const dayMeals = map[dateKey] || [];
+        dayMeals.forEach((meal, idx) => {
+          const norm = normalizeMealKey(meal.name);
+          if (!norm) return;
+          const sortKey = `${dateKey}T${meal.time || '00:00'}#${String(idx).padStart(3, '0')}`;
+          if (!agg[norm]) {
+            agg[norm] = {
+              key: norm,
+              name: meal.name.trim(),
+              kcal: Number(meal.kcal) || 0,
+              protein: Number(meal.protein) || 0,
+              carbs: Number(meal.carbs) || 0,
+              fat: Number(meal.fat) || 0,
+              category: meal.category || 'Snack',
+              thumb: meal.thumb || null,
+              count: 1,
+              lastDateKey: dateKey,
+              lastTime: meal.time || '',
+              lastSortKey: sortKey,
+              isFav: Boolean(favs[norm])
+            };
+          } else {
+            agg[norm].count += 1;
+            if (sortKey >= agg[norm].lastSortKey) {
+              agg[norm].name = meal.name.trim();
+              agg[norm].kcal = Number(meal.kcal) || 0;
+              agg[norm].protein = Number(meal.protein) || 0;
+              agg[norm].carbs = Number(meal.carbs) || 0;
+              agg[norm].fat = Number(meal.fat) || 0;
+              agg[norm].category = meal.category || agg[norm].category;
+              if (meal.thumb) agg[norm].thumb = meal.thumb;
+              agg[norm].lastDateKey = dateKey;
+              agg[norm].lastTime = meal.time || '';
+              agg[norm].lastSortKey = sortKey;
+            }
+          }
+        });
+      });
+
+      // Favoriten einbinden, auch wenn sie aktuell in keinem Tag mehr vorkommen
+      Object.keys(favs).forEach((norm) => {
+        const f = favs[norm];
+        if (!agg[norm]) {
+          agg[norm] = {
+            key: norm,
+            name: f.name,
+            kcal: Number(f.kcal) || 0,
+            protein: Number(f.protein) || 0,
+            carbs: Number(f.carbs) || 0,
+            fat: Number(f.fat) || 0,
+            category: f.category || 'Snack',
+            thumb: f.thumb || null,
+            count: 0,
+            lastDateKey: null,
+            lastTime: '',
+            lastSortKey: '',
+            isFav: true
+          };
+        } else {
+          agg[norm].isFav = true;
+        }
+      });
+
+      return Object.values(agg);
     }
 
-    function deleteMeal(id) {
-      const key = formatDateKey(currentDate);
+    function quickAddMeal(template, targetDateKey) {
+      const dateKey = targetDateKey || formatDateKey(currentDate);
       const map = getMealsMap();
-      if (!map[key]) return;
-      map[key] = map[key].filter((m) => m.id !== id);
+      if (!map[dateKey]) map[dateKey] = [];
+
+      const newEntry = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: template.name,
+        kcal: Math.max(0, Math.round(Number(template.kcal) || 0)),
+        protein: Math.max(0, Math.round(Number(template.protein) || 0)),
+        carbs: Math.max(0, Math.round(Number(template.carbs) || 0)),
+        fat: Math.max(0, Math.round(Number(template.fat) || 0)),
+        category: template.category || guessDefaultCategory(),
+        time: nowTimeString(),
+        thumb: template.thumb || null
+      };
+
+      map[dateKey].push(newEntry);
       saveMealsMap(map);
-      renderDay();
-      showToast('Eintrag gelöscht');
+      renderActiveView();
+
+      showToast(`${newEntry.name} (+${newEntry.kcal} kcal)`, () => {
+        const cur = getMealsMap();
+        if (!cur[dateKey]) return;
+        cur[dateKey] = cur[dateKey].filter((m) => m.id !== newEntry.id);
+        if (cur[dateKey].length === 0) delete cur[dateKey];
+        saveMealsMap(cur);
+        renderActiveView();
+        showToast('Hinzufügen rückgängig gemacht');
+      });
+    }
+
+    function renderQuickAdd() {
+      const library = getMealLibrary();
+      const favCount = library.filter((m) => m.isFav).length;
+      $('favTabBtn').textContent = favCount > 0 ? `★ Favoriten (${favCount})` : '★ Favoriten';
+
+      $('quickSearchWrap').style.display = library.length > 0 ? 'block' : 'none';
+
+      let items = library.slice();
+      if (quickTab === 'popular') {
+        items.sort((a, b) =>
+          (b.count - a.count) ||
+          ((b.isFav ? 1 : 0) - (a.isFav ? 1 : 0)) ||
+          b.lastSortKey.localeCompare(a.lastSortKey)
+        );
+      } else if (quickTab === 'recent') {
+        items = items.filter((m) => m.count > 0);
+        items.sort((a, b) => b.lastSortKey.localeCompare(a.lastSortKey));
+      } else if (quickTab === 'favorites') {
+        items = items.filter((m) => m.isFav);
+        items.sort((a, b) =>
+          (b.count - a.count) ||
+          b.lastSortKey.localeCompare(a.lastSortKey)
+        );
+      }
+
+      const q = quickSearch.trim().toLowerCase();
+      if (q) {
+        items = items.filter((m) =>
+          m.name.toLowerCase().includes(q) ||
+          (m.category || '').toLowerCase().includes(q)
+        );
+      }
+
+      const list = $('quickList');
+      list.innerHTML = '';
+
+      if (items.length === 0) {
+        let emptyMsg = 'Sobald du Mahlzeiten trackst, erscheinen hier deine häufigsten und letzten Gerichte zum 1-Klick-Hinzufügen.';
+        if (q) {
+          emptyMsg = `Keine vergangene Mahlzeit für „${escapeHtml(quickSearch)}“ gefunden.`;
+        } else if (quickTab === 'favorites') {
+          emptyMsg = 'Noch keine Favoriten gespeichert. Tippe auf ☆ bei einer Mahlzeit, um sie hier anzupinnen.';
+        }
+        list.innerHTML = `<div class="diary-empty" style="padding:14px 8px;">${emptyMsg}</div>`;
+        $('quickShowMoreBtn').style.display = 'none';
+        return;
+      }
+
+      const limit = quickExpanded || q ? items.length : 5;
+      const visible = items.slice(0, limit);
+
+      visible.forEach((meal) => {
+        const row = document.createElement('div');
+        row.className = 'quick-item';
+
+        const thumbHtml = meal.thumb
+          ? `<img class="quick-thumb" src="${meal.thumb}" alt="" />`
+          : `<div class="quick-thumb">🍽️</div>`;
+
+        let badgeHtml = '';
+        if (quickTab === 'recent' && meal.lastDateKey) {
+          badgeHtml = `<span class="quick-badge muted">${escapeHtml(formatRelativeDate(meal.lastDateKey))}</span>`;
+        } else if (meal.count > 0) {
+          badgeHtml = `<span class="quick-badge">${meal.count}×</span>`;
+        } else if (meal.isFav) {
+          badgeHtml = `<span class="quick-badge">Favorit</span>`;
+        }
+
+        row.innerHTML = `
+          ${thumbHtml}
+          <div class="quick-info" title="Tippen zum Anpassen vor dem Hinzufügen">
+            <div class="quick-title-row">
+              <span class="quick-title">${escapeHtml(meal.name)}</span>
+              ${badgeHtml}
+            </div>
+            <div class="quick-meta"><strong>${meal.kcal} kcal</strong> · P ${meal.protein}g · KH ${meal.carbs}g · F ${meal.fat}g</div>
+          </div>
+          <div class="quick-actions">
+            <button class="mini-icon-btn fav-btn ${meal.isFav ? 'fav-active' : ''}" title="${meal.isFav ? 'Favorit entfernen' : 'Als Favorit merken'}" aria-label="Favorit umschalten">${meal.isFav ? '★' : '☆'}</button>
+            <button class="quick-plus-btn" title="Direkt hinzufügen" aria-label="${escapeHtml(meal.name)} hinzufügen">+</button>
+          </div>
+        `;
+
+        row.querySelector('.quick-info').addEventListener('click', () => openQuickCustomizeModal(meal));
+        row.querySelector('.fav-btn').addEventListener('click', () => toggleFavoriteMeal(meal));
+        row.querySelector('.quick-plus-btn').addEventListener('click', () => quickAddMeal(meal));
+        list.appendChild(row);
+      });
+
+      const moreBtn = $('quickShowMoreBtn');
+      if (!q && items.length > 5) {
+        moreBtn.style.display = 'block';
+        moreBtn.textContent = quickExpanded
+          ? 'Weniger anzeigen'
+          : `Alle anzeigen (${items.length - 5} weitere)`;
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
+
+    // --- Bearbeiten / Schnell-Anpassen Modal ---
+    function syncEditFavButton() {
+      const btn = $('editFavToggleBtn');
+      btn.classList.toggle('active', editModalState.isFav);
+      $('editFavStar').textContent = editModalState.isFav ? '★' : '☆';
+      $('editFavLabel').textContent = editModalState.isFav ? 'Als Favorit gespeichert' : 'Als Favorit merken';
+    }
+
+    function setActiveScaleChip(factorStr) {
+      $('editScaleRow').querySelectorAll('.scale-chip').forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.factor === factorStr);
+      });
+    }
+
+    function openEditMealModal(dateKey, mealId) {
+      const map = getMealsMap();
+      const meal = (map[dateKey] || []).find((m) => m.id === mealId);
+      if (!meal) return;
+
+      editModalState = {
+        mode: 'edit',
+        mealId: meal.id,
+        originalDateKey: dateKey,
+        thumb: meal.thumb || null,
+        baseMacros: {
+          kcal: Number(meal.kcal) || 0,
+          protein: Number(meal.protein) || 0,
+          carbs: Number(meal.carbs) || 0,
+          fat: Number(meal.fat) || 0
+        },
+        isFav: isFavoriteMeal(meal.name)
+      };
+
+      $('editMealTitle').textContent = 'Mahlzeit bearbeiten';
+      $('editMealName').value = meal.name || '';
+      $('editMealKcal').value = meal.kcal ?? 0;
+      $('editMealProtein').value = meal.protein ?? 0;
+      $('editMealCarbs').value = meal.carbs ?? 0;
+      $('editMealFat').value = meal.fat ?? 0;
+      $('editMealCategory').value = meal.category || 'Snack';
+      $('editMealDate').value = dateKey;
+      $('editMealTime').value = meal.time || nowTimeString();
+
+      $('saveEditMealBtn').textContent = 'Änderungen speichern';
+      $('deleteEditMealBtn').style.display = 'inline-flex';
+      setActiveScaleChip('1');
+      syncEditFavButton();
+      hideToast();
+      $('editMealModal').classList.add('open');
+    }
+
+    function openQuickCustomizeModal(template) {
+      const targetKey = formatDateKey(currentDate);
+      editModalState = {
+        mode: 'quickAdd',
+        mealId: null,
+        originalDateKey: targetKey,
+        thumb: template.thumb || null,
+        baseMacros: {
+          kcal: Number(template.kcal) || 0,
+          protein: Number(template.protein) || 0,
+          carbs: Number(template.carbs) || 0,
+          fat: Number(template.fat) || 0
+        },
+        isFav: isFavoriteMeal(template.name)
+      };
+
+      $('editMealTitle').textContent = 'Mahlzeit anpassen & übernehmen';
+      $('editMealName').value = template.name || '';
+      $('editMealKcal').value = template.kcal ?? 0;
+      $('editMealProtein').value = template.protein ?? 0;
+      $('editMealCarbs').value = template.carbs ?? 0;
+      $('editMealFat').value = template.fat ?? 0;
+      $('editMealCategory').value = template.category || guessDefaultCategory();
+      $('editMealDate').value = targetKey;
+      $('editMealTime').value = nowTimeString();
+
+      $('saveEditMealBtn').textContent = 'Ins Tagebuch übernehmen';
+      $('deleteEditMealBtn').style.display = 'none';
+      setActiveScaleChip('1');
+      syncEditFavButton();
+      hideToast();
+      $('editMealModal').classList.add('open');
+    }
+
+    function closeEditMealModal() {
+      $('editMealModal').classList.remove('open');
+    }
+
+    function saveEditMeal() {
+      const name = $('editMealName').value.trim() || 'Mahlzeit';
+      const kcal = Math.max(0, Math.round(Number($('editMealKcal').value) || 0));
+      const protein = Math.max(0, Math.round(Number($('editMealProtein').value) || 0));
+      const carbs = Math.max(0, Math.round(Number($('editMealCarbs').value) || 0));
+      const fat = Math.max(0, Math.round(Number($('editMealFat').value) || 0));
+      const category = $('editMealCategory').value;
+      const targetDateKey = $('editMealDate').value || formatDateKey(currentDate);
+      const time = $('editMealTime').value || nowTimeString();
+
+      const map = getMealsMap();
+
+      const mealData = {
+        id: editModalState.mode === 'edit'
+          ? editModalState.mealId
+          : (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+        name,
+        kcal,
+        protein,
+        carbs,
+        fat,
+        category,
+        time,
+        thumb: editModalState.thumb || null
+      };
+
+      if (editModalState.mode === 'edit') {
+        const origKey = editModalState.originalDateKey;
+        const origList = map[origKey] || [];
+        const idx = origList.findIndex((m) => m.id === editModalState.mealId);
+
+        if (origKey === targetDateKey && idx !== -1) {
+          origList[idx] = mealData;
+        } else {
+          if (idx !== -1) {
+            origList.splice(idx, 1);
+            if (origList.length === 0) delete map[origKey];
+          }
+          if (!map[targetDateKey]) map[targetDateKey] = [];
+          map[targetDateKey].push(mealData);
+        }
+        saveMealsMap(map);
+        setFavoriteStatus(mealData, editModalState.isFav);
+        closeEditMealModal();
+        renderActiveView();
+        showToast(origKey !== targetDateKey
+          ? `Gespeichert & auf ${parseDateKey(targetDateKey).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })} verschoben`
+          : 'Änderungen gespeichert');
+      } else {
+        if (!map[targetDateKey]) map[targetDateKey] = [];
+        map[targetDateKey].push(mealData);
+        saveMealsMap(map);
+        setFavoriteStatus(mealData, editModalState.isFav);
+        closeEditMealModal();
+        renderActiveView();
+        showToast(`${mealData.name} hinzugefügt (+${mealData.kcal} kcal)`);
+      }
+    }
+
+    // --- UI Rendering: Gemeinsame Übersicht-Bausteine ---
+    function renderKpiTiles(containerEl, stats, totalDaysInPeriod, goal) {
+      const avgKcal = stats.trackedDays > 0 ? Math.round(stats.totalKcal / stats.trackedDays) : 0;
+      const diff = stats.trackedDays > 0 ? avgKcal - goal : 0;
+      const diffSign = diff > 0 ? '+' : '';
+      const diffClass = stats.trackedDays === 0 ? '' : (diff <= 0 ? 'good' : 'bad');
+
+      containerEl.innerHTML = `
+        <div class="kpi-tile">
+          <div class="kpi-label">Ø Kalorien / Tag</div>
+          <div class="kpi-value">${stats.trackedDays > 0 ? avgKcal.toLocaleString('de-DE') : '–'}</div>
+          <div class="kpi-sub">Ziel: ${goal.toLocaleString('de-DE')} kcal</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Gesamt</div>
+          <div class="kpi-value">${stats.totalKcal.toLocaleString('de-DE')}</div>
+          <div class="kpi-sub">${stats.trackedDays} / ${totalDaysInPeriod} Tage getrackt</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Tage im Ziel</div>
+          <div class="kpi-value ${stats.trackedDays > 0 ? 'good' : ''}">${stats.daysInGoal} / ${stats.trackedDays}</div>
+          <div class="kpi-sub">≤ ${goal.toLocaleString('de-DE')} kcal</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Ø Bilanz / Tag</div>
+          <div class="kpi-value ${diffClass}">${stats.trackedDays > 0 ? `${diffSign}${diff.toLocaleString('de-DE')}` : '–'}</div>
+          <div class="kpi-sub">kcal ggü. Tagesziel</div>
+        </div>
+      `;
+    }
+
+    function renderMacroAverages(containerEl, avgP, avgC, avgF, goal) {
+      const pGoal = Math.round((goal * 0.25) / 4);
+      const cGoal = Math.round((goal * 0.45) / 4);
+      const fGoal = Math.round((goal * 0.30) / 9);
+
+      containerEl.innerHTML = `
+        <div class="macro-item">
+          <div class="macro-head">
+            <span>Protein</span>
+            <strong>${Math.round(avgP)} / ${pGoal}g</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (avgP / pGoal) * 100)}%; background: var(--protein);"></div></div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-head">
+            <span>Kohlenhydrate</span>
+            <strong>${Math.round(avgC)} / ${cGoal}g</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (avgC / cGoal) * 100)}%; background: var(--carbs);"></div></div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-head">
+            <span>Fett</span>
+            <strong>${Math.round(avgF)} / ${fGoal}g</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (avgF / fGoal) * 100)}%; background: var(--fat);"></div></div>
+        </div>
+      `;
+    }
+
+    // --- UI Rendering: Wochenübersicht ---
+    function renderWeek() {
+      const monday = getMondayOfWeek(weekAnchorDate);
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+
+      const todayKey = formatDateKey(new Date());
+      const thisMondayKey = formatDateKey(getMondayOfWeek(new Date()));
+      const isCurrentWeek = formatDateKey(monday) === thisMondayKey;
+      const kw = getISOWeekNumber(monday);
+
+      $('weekTitle').textContent = isCurrentWeek ? `Diese Woche · KW ${kw}` : `Kalenderwoche ${kw}`;
+      $('weekSubtitle').textContent = `${monday.toLocaleDateString('de-DE', { day: '2-digit', month: 'short' })} – ${sunday.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })}`;
+      $('jumpThisWeekPill').style.display = isCurrentWeek ? 'none' : 'inline-block';
+
+      const map = getMealsMap();
+      const goal = getDailyGoal();
+      const shortNames = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const days = [];
+
+      const stats = {
+        totalKcal: 0, totalP: 0, totalC: 0, totalF: 0,
+        trackedDays: 0, daysInGoal: 0, maxKcal: 0
+      };
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const key = formatDateKey(d);
+        const meals = map[key] || [];
+        const t = getDayTotals(meals);
+
+        if (meals.length > 0) {
+          stats.trackedDays += 1;
+          stats.totalKcal += t.kcal;
+          stats.totalP += t.protein;
+          stats.totalC += t.carbs;
+          stats.totalF += t.fat;
+          if (t.kcal <= goal) stats.daysInGoal += 1;
+          if (t.kcal > stats.maxKcal) stats.maxKcal = t.kcal;
+        }
+
+        days.push({
+          date: d,
+          key,
+          shortName: shortNames[i],
+          mealCount: meals.length,
+          totals: t,
+          isToday: key === todayKey
+        });
+      }
+
+      renderKpiTiles($('weekKpiGrid'), stats, 7, goal);
+
+      // Balkendiagramm
+      const maxScale = Math.max(goal * 1.15, stats.maxKcal * 1.1, 500);
+      const barAreaHeight = 130;
+      const goalPx = Math.round((goal / maxScale) * barAreaHeight);
+      $('weekGoalLine').style.bottom = `${30 + goalPx}px`;
+      $('weekGoalTag').textContent = `Ziel ${goal}`;
+
+      const barsEl = $('weekBars');
+      barsEl.innerHTML = '';
+      days.forEach((d) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col' + (d.isToday ? ' is-today' : '');
+        const kcal = Math.round(d.totals.kcal);
+        const heightPx = d.mealCount > 0 ? Math.max(6, Math.round((kcal / maxScale) * barAreaHeight)) : 4;
+        const barClass = d.mealCount === 0 ? '' : (kcal <= goal ? 'ok' : 'over');
+        const valText = d.mealCount > 0 ? (kcal >= 1000 ? `${(kcal / 1000).toFixed(1).replace('.', ',')}k` : `${kcal}`) : '–';
+
+        col.innerHTML = `
+          <div class="bar-val">${valText}</div>
+          <div class="bar-area">
+            <div class="bar-pill ${barClass}" style="height:${heightPx}px;"></div>
+          </div>
+          <div class="bar-day">${d.shortName}</div>
+        `;
+        col.title = `${d.shortName}, ${d.date.toLocaleDateString('de-DE')}: ${kcal} kcal`;
+        col.addEventListener('click', () => openSpecificDay(d.key));
+        barsEl.appendChild(col);
+      });
+
+      const avgP = stats.trackedDays > 0 ? stats.totalP / stats.trackedDays : 0;
+      const avgC = stats.trackedDays > 0 ? stats.totalC / stats.trackedDays : 0;
+      const avgF = stats.trackedDays > 0 ? stats.totalF / stats.trackedDays : 0;
+      renderMacroAverages($('weekMacroStats'), avgP, avgC, avgF, goal);
+
+      // Tagesliste
+      const dayListEl = $('weekDayList');
+      dayListEl.innerHTML = '';
+      days.forEach((d) => {
+        const row = document.createElement('div');
+        row.className = 'overview-day-row';
+        const kcal = Math.round(d.totals.kcal);
+        const dateStr = d.date.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' });
+
+        let pillHtml = '<span class="status-pill empty">Leer</span>';
+        if (d.mealCount > 0) {
+          pillHtml = kcal <= goal
+            ? `<span class="status-pill ok">${kcal} kcal</span>`
+            : `<span class="status-pill over">${kcal} kcal</span>`;
+        }
+
+        const metaText = d.mealCount > 0
+          ? `${d.mealCount} ${d.mealCount === 1 ? 'Eintrag' : 'Einträge'} · P ${Math.round(d.totals.protein)}g · KH ${Math.round(d.totals.carbs)}g · F ${Math.round(d.totals.fat)}g`
+          : 'Keine Einträge';
+
+        row.innerHTML = `
+          <div class="overview-day-left">
+            <div class="overview-day-name">${escapeHtml(dateStr)}${d.isToday ? ' (Heute)' : ''}</div>
+            <div class="overview-day-meta">${metaText}</div>
+          </div>
+          <div class="overview-day-right">
+            ${pillHtml}
+            <span style="color:var(--text-muted); font-weight:700;">›</span>
+          </div>
+        `;
+        row.addEventListener('click', () => openSpecificDay(d.key));
+        dayListEl.appendChild(row);
+      });
+    }
+
+    // --- UI Rendering: Monatsübersicht ---
+    function renderMonth() {
+      const year = monthAnchorDate.getFullYear();
+      const month = monthAnchorDate.getMonth();
+      const now = new Date();
+      const todayKey = formatDateKey(now);
+      const isCurrentMonth = year === now.getFullYear() && month === now.getMonth();
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDayOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+
+      const map = getMealsMap();
+      const goal = getDailyGoal();
+
+      const stats = {
+        totalKcal: 0, totalP: 0, totalC: 0, totalF: 0,
+        trackedDays: 0, daysInGoal: 0
+      };
+
+      const weekBuckets = {};
+      const mealCounts = {};
+
+      const calGrid = $('monthCalGrid');
+      calGrid.innerHTML = '';
+
+      for (let b = 0; b < firstDayOffset; b++) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-cell blank';
+        calGrid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(year, month, day);
+        const key = formatDateKey(d);
+        const meals = map[key] || [];
+        const t = getDayTotals(meals);
+        const kcal = Math.round(t.kcal);
+
+        const kw = getISOWeekNumber(d);
+        const kwKey = `KW ${kw}`;
+        if (!weekBuckets[kwKey]) weekBuckets[kwKey] = { label: kwKey, kcalSum: 0, tracked: 0 };
+
+        if (meals.length > 0) {
+          stats.trackedDays += 1;
+          stats.totalKcal += t.kcal;
+          stats.totalP += t.protein;
+          stats.totalC += t.carbs;
+          stats.totalF += t.fat;
+          if (t.kcal <= goal) stats.daysInGoal += 1;
+
+          weekBuckets[kwKey].kcalSum += t.kcal;
+          weekBuckets[kwKey].tracked += 1;
+
+          meals.forEach((m) => {
+            const norm = normalizeMealKey(m.name);
+            if (!norm) return;
+            if (!mealCounts[norm]) {
+              mealCounts[norm] = { ...m, count: 1 };
+            } else {
+              mealCounts[norm].count += 1;
+              mealCounts[norm].kcal = m.kcal;
+              mealCounts[norm].protein = m.protein;
+              mealCounts[norm].carbs = m.carbs;
+              mealCounts[norm].fat = m.fat;
+              if (m.thumb) mealCounts[norm].thumb = m.thumb;
+            }
+          });
+        }
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        let statusClass = '';
+        if (meals.length > 0) {
+          if (kcal <= goal) statusClass = 'status-ok';
+          else if (kcal <= goal * 1.15) statusClass = 'status-warn';
+          else statusClass = 'status-over';
+        }
+        cell.className = `cal-cell ${statusClass}${key === todayKey ? ' is-today' : ''}`;
+        const compactKcal = meals.length > 0
+          ? (kcal >= 1000 ? `${(kcal / 1000).toFixed(1).replace('.', ',')}k` : `${kcal}`)
+          : '';
+        cell.innerHTML = `
+          <span class="cal-day-num">${day}</span>
+          <span class="cal-day-kcal">${compactKcal}</span>
+        `;
+        cell.title = `${d.toLocaleDateString('de-DE')}: ${meals.length > 0 ? `${kcal} kcal (${meals.length} Einträge)` : 'Keine Einträge'}`;
+        cell.addEventListener('click', () => openSpecificDay(key));
+        calGrid.appendChild(cell);
+      }
+
+      const monthName = monthAnchorDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+      $('monthTitle').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+      $('monthSubtitle').textContent = `${stats.trackedDays} von ${daysInMonth} Tagen getrackt`;
+      $('jumpThisMonthPill').style.display = isCurrentMonth ? 'none' : 'inline-block';
+
+      renderKpiTiles($('monthKpiGrid'), stats, daysInMonth, goal);
+
+      // Wochenvergleich im Monat
+      const weekBarsEl = $('monthWeekBars');
+      weekBarsEl.innerHTML = '';
+      const buckets = Object.values(weekBuckets);
+      const maxWeekAvg = Math.max(goal * 1.15, ...buckets.map((b) => (b.tracked ? b.kcalSum / b.tracked : 0)), 500);
+
+      buckets.forEach((b) => {
+        const avg = b.tracked > 0 ? Math.round(b.kcalSum / b.tracked) : 0;
+        const pct = b.tracked > 0 ? Math.min(100, (avg / maxWeekAvg) * 100) : 0;
+        const color = b.tracked === 0 ? '#d1d5db' : (avg <= goal ? 'var(--primary)' : 'var(--danger)');
+
+        const row = document.createElement('div');
+        row.className = 'month-week-row';
+        row.innerHTML = `
+          <span class="month-week-label">${b.label}</span>
+          <div class="bar-track" style="height:10px;">
+            <div class="bar-fill" style="width:${pct}%; background:${color};"></div>
+          </div>
+          <span class="month-week-val">${b.tracked > 0 ? `${avg} kcal` : '–'}</span>
+        `;
+        weekBarsEl.appendChild(row);
+      });
+
+      const avgP = stats.trackedDays > 0 ? stats.totalP / stats.trackedDays : 0;
+      const avgC = stats.trackedDays > 0 ? stats.totalC / stats.trackedDays : 0;
+      const avgF = stats.trackedDays > 0 ? stats.totalF / stats.trackedDays : 0;
+      renderMacroAverages($('monthMacroStats'), avgP, avgC, avgF, goal);
+
+      // Top-Mahlzeiten des Monats
+      const topEl = $('monthTopMeals');
+      topEl.innerHTML = '';
+      const topMeals = Object.values(mealCounts)
+        .sort((a, b) => b.count - a.count || b.kcal - a.kcal)
+        .slice(0, 5);
+
+      if (topMeals.length === 0) {
+        topEl.innerHTML = '<div class="diary-empty" style="padding:14px 8px;">Noch keine Mahlzeiten in diesem Monat getrackt.</div>';
+      } else {
+        topMeals.forEach((m) => {
+          const row = document.createElement('div');
+          row.className = 'quick-item';
+          const thumbHtml = m.thumb
+            ? `<img class="quick-thumb" src="${m.thumb}" alt="" />`
+            : `<div class="quick-thumb">🍽️</div>`;
+          row.innerHTML = `
+            ${thumbHtml}
+            <div class="quick-info">
+              <div class="quick-title-row">
+                <span class="quick-title">${escapeHtml(m.name)}</span>
+                <span class="quick-badge">${m.count}×</span>
+              </div>
+              <div class="quick-meta"><strong>${m.kcal} kcal</strong> · P ${m.protein}g · KH ${m.carbs}g · F ${m.fat}g</div>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-plus-btn" title="Für Heute hinzufügen" aria-label="Für Heute hinzufügen">+</button>
+            </div>
+          `;
+          row.querySelector('.quick-info').addEventListener('click', () => {
+            currentDate = new Date();
+            openQuickCustomizeModal(m);
+          });
+          row.querySelector('.quick-plus-btn').addEventListener('click', () => {
+            quickAddMeal(m, formatDateKey(new Date()));
+          });
+          topEl.appendChild(row);
+        });
+      }
     }
 
     // --- Bildverarbeitung & Komprimierung ---
@@ -1230,7 +3004,7 @@ Verwende ganze Zahlen für kcal, protein, carbs und fat. Falls kein Essen zu seh
 
       saveMealsMap(map);
       resetScanner();
-      renderDay();
+      renderActiveView();
       showToast('Mahlzeit gespeichert!');
     }
 
@@ -1238,6 +3012,7 @@ Verwende ganze Zahlen für kcal, protein, carbs und fat. Falls kein Essen zu seh
     function openSettings() {
       $('apiKeyInput').value = getApiKey();
       $('dailyGoalInput').value = getDailyGoal();
+      hideToast();
       $('settingsModal').classList.add('open');
     }
 
@@ -1253,12 +3028,39 @@ Verwende ganze Zahlen für kcal, protein, carbs und fat. Falls kein Essen zu seh
       localStorage.setItem(STORAGE_KEYS.GOAL, String(goal));
 
       updateKeyBanner();
-      renderDay();
+      renderActiveView();
       closeSettings();
       showToast('Einstellungen gespeichert');
     }
 
     // --- Event Listeners ---
+    document.querySelectorAll('.view-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('.sub-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        quickTab = btn.dataset.quickTab;
+        quickExpanded = false;
+        document.querySelectorAll('.sub-tab').forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        renderQuickAdd();
+      });
+    });
+
+    $('quickSearchInput').addEventListener('input', (e) => {
+      quickSearch = e.target.value;
+      renderQuickAdd();
+    });
+
+    $('quickShowMoreBtn').addEventListener('click', () => {
+      quickExpanded = !quickExpanded;
+      renderQuickAdd();
+    });
+
     $('takePhotoBtn').addEventListener('click', () => $('cameraInput').click());
     $('pickGalleryBtn').addEventListener('click', () => $('galleryInput').click());
     $('cameraInput').addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
@@ -1278,19 +3080,92 @@ Verwende ganze Zahlen für kcal, protein, carbs und fat. Falls kein Essen zu seh
       $('ingredientsChips').innerHTML = '';
       $('confidenceNote').style.display = 'none';
       $('resultBox').classList.add('active');
+      $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       $('mealName').focus();
     });
 
+    // Datumsnavigation: Tag
     $('prevDayBtn').addEventListener('click', () => {
       currentDate.setDate(currentDate.getDate() - 1);
-      renderDay();
+      renderActiveView();
     });
 
     $('nextDayBtn').addEventListener('click', () => {
       currentDate.setDate(currentDate.getDate() + 1);
-      renderDay();
+      renderActiveView();
     });
 
+    $('dateCenterBtn').addEventListener('click', () => {
+      currentDate = new Date();
+      renderActiveView();
+    });
+
+    // Datumsnavigation: Woche
+    $('prevWeekBtn').addEventListener('click', () => {
+      weekAnchorDate.setDate(weekAnchorDate.getDate() - 7);
+      renderWeek();
+    });
+
+    $('nextWeekBtn').addEventListener('click', () => {
+      weekAnchorDate.setDate(weekAnchorDate.getDate() + 7);
+      renderWeek();
+    });
+
+    $('weekCenterBtn').addEventListener('click', () => {
+      weekAnchorDate = new Date();
+      renderWeek();
+    });
+
+    // Datumsnavigation: Monat
+    $('prevMonthBtn').addEventListener('click', () => {
+      monthAnchorDate = new Date(monthAnchorDate.getFullYear(), monthAnchorDate.getMonth() - 1, 1);
+      renderMonth();
+    });
+
+    $('nextMonthBtn').addEventListener('click', () => {
+      monthAnchorDate = new Date(monthAnchorDate.getFullYear(), monthAnchorDate.getMonth() + 1, 1);
+      renderMonth();
+    });
+
+    $('monthCenterBtn').addEventListener('click', () => {
+      const now = new Date();
+      monthAnchorDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      renderMonth();
+    });
+
+    // Edit-Modal Listeners
+    $('closeEditMealBtn').addEventListener('click', closeEditMealModal);
+    $('saveEditMealBtn').addEventListener('click', saveEditMeal);
+    $('deleteEditMealBtn').addEventListener('click', () => {
+      if (editModalState.mode === 'edit' && editModalState.mealId) {
+        const dKey = editModalState.originalDateKey;
+        const mId = editModalState.mealId;
+        closeEditMealModal();
+        deleteMeal(dKey, mId);
+      }
+    });
+    $('editFavToggleBtn').addEventListener('click', () => {
+      editModalState.isFav = !editModalState.isFav;
+      syncEditFavButton();
+    });
+    $('editScaleRow').querySelectorAll('.scale-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const f = Number(chip.dataset.factor) || 1;
+        $('editMealKcal').value = Math.round(editModalState.baseMacros.kcal * f);
+        $('editMealProtein').value = Math.round(editModalState.baseMacros.protein * f);
+        $('editMealCarbs').value = Math.round(editModalState.baseMacros.carbs * f);
+        $('editMealFat').value = Math.round(editModalState.baseMacros.fat * f);
+        setActiveScaleChip(chip.dataset.factor);
+      });
+    });
+    ['editMealKcal', 'editMealProtein', 'editMealCarbs', 'editMealFat'].forEach((id) => {
+      $(id).addEventListener('input', () => setActiveScaleChip(''));
+    });
+    $('editMealModal').addEventListener('click', (e) => {
+      if (e.target === $('editMealModal')) closeEditMealModal();
+    });
+
+    // Einstellungen-Modal Listeners
     $('openSettingsBtn').addEventListener('click', openSettings);
     $('bannerOpenSettingsBtn').addEventListener('click', openSettings);
     $('closeSettingsBtn').addEventListener('click', closeSettings);
@@ -1299,9 +3174,34 @@ Verwende ganze Zahlen für kcal, protein, carbs und fat. Falls kein Essen zu seh
       if (e.target === $('settingsModal')) closeSettings();
     });
 
+    // Escape schließt offene Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEditMealModal();
+        closeSettings();
+      }
+    });
+
+    // Android Zurück-Taste
+    window.SNAPKALORIEN_HANDLE_BACK = function () {
+      if ($('editMealModal').classList.contains('open')) {
+        closeEditMealModal();
+        return true;
+      }
+      if ($('settingsModal').classList.contains('open')) {
+        closeSettings();
+        return true;
+      }
+      if (activeView !== 'day') {
+        setActiveView('day');
+        return true;
+      }
+      return false;
+    };
+
     // Init
     updateKeyBanner();
-    renderDay();
+    renderActiveView();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

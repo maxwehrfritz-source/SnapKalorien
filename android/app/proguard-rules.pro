@@ -1,0 +1,1 @@
+# SnapKalorien ProGuard rules

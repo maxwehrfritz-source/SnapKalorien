@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SnapKalorien" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#10B981</item>
+        <item name="colorPrimaryDark">#FFFFFF</item>
+        <item name="colorAccent">#059669</item>
+        <item name="android:windowBackground">#F3F6F4</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#F3F6F4</item>
+    </style>
+</resources>
